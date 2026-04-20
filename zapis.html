@@ -1,73 +1,86 @@
 <!DOCTYPE html>
 <html lang="cs">
+
 <head>
-<meta charset="UTF-8">
-<title>Zápis</title>
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <title>Zápis</title>
+    <link rel="stylesheet" href="styly.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
 <body>
 
-<header>
-<h1>Zápis do kurzu</h1>
-<p class="school">Školní web – maturitní práce</p>
+    <header class="container">
+        <h1>Zápis do kurzu</h1>
+        <p class="school">Školní web – maturitní práce</p>
 
-<nav>
-<ul>
-<li><a href="index.html">Úvod</a></li>
-<li><a href="lektori.html">Lektoři</a></li>
-<li><a href="zapis.html">Zápis</a></li>
-</ul>
-</nav>
-</header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Úvod</a></li>
+                <li><a href="lektori.html">Lektoři</a></li>
+                <li><a href="zapis.html">Zápis</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<main>
+    <main>
 
-<form action="https://formsubmit.co/tvuj@email.cz" method="POST">
+        <main class="container">
 
-<input type="text" placeholder="Jméno a příjmení" required>
+            <section class="form-wrapper">
 
-<input type="email" id="e1" placeholder="Email" required>
-<input type="email" id="e2" placeholder="Potvrzení emailu" required>
+                <h2>Zápis do kurzu</h2>
 
-<input type="tel" placeholder="Telefon">
+                <form action="https://formsubmit.co/tvuj@email.cz" method="POST">
 
-<select>
-<option>Základy</option>
-<option>Pokročilé</option>
-</select>
+                    <input type="text" name="jmeno" placeholder="Jméno a příjmení" required>
 
-<label>Zkušenosti: <span id="val">0</span></label>
-<input type="range" id="range" min="0" max="52">
+                    <input type="email" id="email1" placeholder="Email" required>
+                    <input type="email" id="email2" placeholder="Potvrzení emailu" required>
 
-<select>
-<option>Pondělí</option>
-<option>Středa</option>
-<option>Víkend</option>
-</select>
+                    <input type="tel" name="telefon" placeholder="Telefon">
 
-<input type="text" id="rc" placeholder="Rodné číslo">
+                    <select name="kurz">
+                        <option>Základy paličkování</option>
+                        <option>Pokročilé techniky</option>
+                        <option>Moderní krajka</option>
+                    </select>
 
-<input type="file">
+                    <label>Zkušenost: <span id="val">0</span> týdnů</label>
+                    <input type="range" id="range" min="0" max="52" value="0">
+                   
+                    <select name="termin">
+                        <option>Pondělí</option>
+                        <option>Středa</option>
+                        <option>Víkend</option>
+                    </select>
 
-<button>Odeslat</button>
+                    <input type="text" id="rc" placeholder="Rodné číslo">
 
-</form>
+                    <input type="file">
 
-</main>
+                    <button type="submit">Odeslat</button>
 
+                </form>
+
+            </section>
+
+        </main>
+    </main>
 <script>
-range.oninput = () => val.innerText = range.value;
+document.addEventListener("DOMContentLoaded", function () {
 
-document.querySelector("form").onsubmit = e => {
-if(e1.value !== e2.value){ alert("Email nesouhlasí"); e.preventDefault(); }
-if(!/^[0-9]{6}\/?[0-9]{3,4}$/.test(rc.value)){
-alert("Špatné rodné číslo"); e.preventDefault();
-}
-}
+    const range = document.getElementById("range");
+    const val = document.getElementById("val");
+
+    // nastav hned při načtení
+    val.textContent = range.value;
+
+    // při pohybu slideru
+    range.addEventListener("input", function () {
+        val.textContent = this.value;
+    });
+
+});
 </script>
-
-<footer><p>&copy; 2026</p></footer>
-
 </body>
-</html>
